@@ -45,15 +45,15 @@ form.addEventListener("submit", (event) => {
   status.textContent = "El formulario está listo visualmente, pero aún requiere configurar un endpoint real (por ejemplo, Formspree, Google Sheets o un backend) para recibir las respuestas.";
 });
 
-// Place WhatsApp beside Instagram and Facebook in the footer social links.
-const whatsappButton = document.querySelector(".whatsapp-button");
+// Keep WhatsApp visible beside Instagram and Facebook in the footer.
+const whatsappLink = document.querySelector(".whatsapp-button");
 const socialLinks = document.querySelector(".social-links");
 
-if (whatsappButton && socialLinks) {
-  whatsappButton.classList.remove("whatsapp-button");
-  whatsappButton.classList.add("whatsapp-social-link");
-  whatsappButton.style.cssText = "";
-  whatsappButton.textContent = "WhatsApp";
-  whatsappButton.setAttribute("aria-label", "WhatsApp de Cervo Sport");
-  socialLinks.append(whatsappButton);
+if (whatsappLink && socialLinks) {
+  whatsappLink.classList.remove("whatsapp-button");
+  whatsappLink.classList.add("whatsapp-social-link");
+  whatsappLink.style.cssText = "display:inline-flex!important;visibility:visible!important;opacity:1!important;position:static!important;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:#25d366;color:#11140f;font-weight:700;font-size:12px;line-height:1.2;white-space:nowrap";
+  whatsappLink.textContent = "WhatsApp";
+  whatsappLink.setAttribute("aria-label", "WhatsApp de Cervo Sport");
+  socialLinks.appendChild(whatsappLink);
 }
