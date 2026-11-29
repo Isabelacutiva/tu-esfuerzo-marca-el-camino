@@ -53,24 +53,57 @@ if (form && status) {
   });
 }
 
-// Ensure WhatsApp is present and visible alongside Instagram and Facebook in the footer.
+// Ensure WhatsApp is visibly rendered in section 09 beside Instagram and Facebook.
+const closingSocials = document.querySelector(".closing .closing-social");
+if (closingSocials) {
+  let closingWhatsApp = closingSocials.querySelector('a[href^="https://wa.me/"]');
+  if (!closingWhatsApp) {
+    closingWhatsApp = document.createElement("a");
+    closingWhatsApp.href = "https://wa.me/573147659836?text=Hola%20Cervo%20Sport,%20quiero%20conocer%20m%C3%A1s%20sobre%20la%20alianza.";
+    closingWhatsApp.target = "_blank";
+    closingWhatsApp.rel = "noopener noreferrer";
+    closingWhatsApp.textContent = "WhatsApp";
+    closingWhatsApp.setAttribute("aria-label", "Contactar a Cervo Sport por WhatsApp");
+    closingSocials.appendChild(closingWhatsApp);
+  }
+  closingWhatsApp.classList.add("closing-whatsapp");
+  Object.assign(closingWhatsApp.style, {
+    display: "inline-flex",
+    visibility: "visible",
+    opacity: "1",
+    position: "relative",
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: "44px",
+    padding: "12px 14px",
+    border: "1px solid rgba(255,255,255,.35)",
+    background: "transparent",
+    color: "#fbfaf5",
+    fontFamily: '"DM Sans", sans-serif',
+    fontSize: "11px",
+    fontWeight: "800",
+    letterSpacing: ".06em",
+    lineHeight: "1.2",
+    textTransform: "uppercase",
+    whiteSpace: "nowrap"
+  });
+}
+
+// Keep the footer WhatsApp link visible next to the footer Instagram and Facebook links.
 const footerSocials = document.querySelector(".footer .social-links");
 if (footerSocials) {
-  let whatsappLink = footerSocials.querySelector('a[aria-label*="WhatsApp"], .whatsapp-social-link');
-  if (!whatsappLink) {
-    whatsappLink = document.querySelector(".whatsapp-button");
+  let footerWhatsApp = footerSocials.querySelector('a[aria-label*="WhatsApp"], .whatsapp-social-link');
+  if (!footerWhatsApp) {
+    footerWhatsApp = document.createElement("a");
+    footerWhatsApp.href = "https://wa.me/573147659836?text=Hola%20Cervo%20Sport,%20quiero%20conocer%20m%C3%A1s%20sobre%20la%20alianza.";
+    footerWhatsApp.target = "_blank";
+    footerWhatsApp.rel = "noopener noreferrer";
+    footerWhatsApp.textContent = "WhatsApp";
+    footerWhatsApp.setAttribute("aria-label", "WhatsApp de Cervo Sport");
+    footerSocials.appendChild(footerWhatsApp);
   }
-  if (!whatsappLink) {
-    whatsappLink = document.createElement("a");
-    whatsappLink.href = "https://wa.me/573147659836?text=Hola%20Cervo%20Sport,%20quiero%20conocer%20m%C3%A1s%20sobre%20la%20alianza.";
-    whatsappLink.target = "_blank";
-    whatsappLink.rel = "noopener noreferrer";
-  }
-
-  whatsappLink.className = "whatsapp-social-link";
-  whatsappLink.setAttribute("aria-label", "Contactar a Cervo Sport por WhatsApp");
-  whatsappLink.textContent = "WhatsApp";
-  Object.assign(whatsappLink.style, {
+  footerWhatsApp.classList.add("whatsapp-social-link");
+  Object.assign(footerWhatsApp.style, {
     display: "inline-flex",
     visibility: "visible",
     opacity: "1",
@@ -88,5 +121,4 @@ if (footerSocials) {
     lineHeight: "1.2",
     whiteSpace: "nowrap"
   });
-  footerSocials.appendChild(whatsappLink);
 }
