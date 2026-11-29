@@ -1,6 +1,22 @@
 const menuButton = document.querySelector(".nav-toggle");
 const menu = document.querySelector(".nav-links");
 
+// Restore the decorative image layers expected by styles.css. These elements
+// were missing from the HTML, so the existing background-image rules never ran.
+[
+  [".hero", "hero-image"],
+  [".social", "social-photo"],
+  [".closing", "closing-image"]
+].forEach(([sectionSelector, layerClass]) => {
+  const section = document.querySelector(sectionSelector);
+  if (section && !section.querySelector(`.${layerClass}`)) {
+    const imageLayer = document.createElement("div");
+    imageLayer.className = layerClass;
+    imageLayer.setAttribute("aria-hidden", "true");
+    section.prepend(imageLayer);
+  }
+});
+
 if (menuButton && menu) {
   menuButton.addEventListener("click", () => {
     const open = menuButton.getAttribute("aria-expanded") === "true";
